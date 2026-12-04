@@ -1,0 +1,38 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.twoandahalfdevs.dr_improvement.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "BitmapProviderDefinitionMixin",
+    "BossBarMixin",
+    "ClientCommonNetworkHandlerMixin",
+    "ClientPlayerInteractionManagerMixin",
+    "ClientPlayNetworkHandlerMixin",
+    "DialogScreenAccessor",
+    "EntityMixin",
+    "EntityRendererMixin",
+    "GuiRendererMixin",
+    "InGameHudMixin",
+    "ItemCooldownEntryAccessor",
+    "ItemCooldownManagerAccessor",
+    "ItemRendererMixin",
+    "KeyboardHandlerMixin",
+    "KeyMappingAccessor",
+    "LivingEntityMixin",
+    "MinecraftClientMixin",
+    "MouseMixin",
+    "PlayerEntityMixin",
+    "PlayerInventoryMixin",
+    "PlayerTabOverlayMixin",
+    "TextDisplayEntityRenderStateMixin",
+    "TextDisplayMixin",
+    "TextDisplayRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
