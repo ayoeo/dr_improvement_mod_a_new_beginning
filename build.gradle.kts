@@ -70,6 +70,8 @@ dependencies {
   implementation("net.fabricmc.fabric-api:fabric-api:${prop("fabric_version")}")
   implementation("xaero.lib:xaerolib-fabric-${prop("minecraft_version")}:${prop("xaerolib_version")}")
   implementation("xaero.minimap:xaerominimap-fabric-${prop("minecraft_version")}:${prop("minimap_version")}")
+  // Optional at runtime, see ShaderPacks
+  compileOnly("maven.modrinth:iris:${prop("iris_version")}")
   implementation(kotlin("stdlib-jdk8"))
 }
 

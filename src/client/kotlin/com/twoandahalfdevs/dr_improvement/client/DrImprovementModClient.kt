@@ -59,7 +59,6 @@ fun resetWorldState() {
   clas = "???"
 
   DrHud.reset()
-  ClickLock.reset()
 }
 
 class DrImprovementModClient : ClientModInitializer, ClientTickEvents.EndTick {
@@ -95,13 +94,6 @@ class DrImprovementModClient : ClientModInitializer, ClientTickEvents.EndTick {
 
         context.fill(0, 0, width, height, 0xFFFFFFFF.toInt())
       }
-    }
-
-    HudElementRegistry.attachElementAfter(
-      VanillaHudElements.CROSSHAIR,
-      Identifier.fromNamespaceAndPath("dr_improvement_mod", "click_lock")
-    ) { context: GuiGraphicsExtractor, _: DeltaTracker ->
-      ClickLock.extractIndicator(context)
     }
 
     HudElementRegistry.attachElementBefore(

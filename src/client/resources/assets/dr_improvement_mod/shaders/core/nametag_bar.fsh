@@ -12,7 +12,8 @@
 #include <minecraft:oit.glsl>
 
 // The outline just inside the capsule's edge, in the nametag's text pixels. It's black and partly see-through, and
-// fades out towards the edge.
+// fades out towards the edge. Capsules.kt draws the same shape and shading into textures for shader packs, so a change
+// here goes there too.
 const float BORDER = 0.5;
 const float BORDER_ALPHA = 0.75;
 

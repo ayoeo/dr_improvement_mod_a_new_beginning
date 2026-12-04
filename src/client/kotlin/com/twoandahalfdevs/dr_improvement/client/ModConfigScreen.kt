@@ -31,28 +31,6 @@ object ModConfigScreen {
     )
 
     general.addEntry(
-      entryBuilder.startBooleanToggle(
-        Component.literal("Click Lock"),
-        ModConfig.settings.clickLock
-      ).setDefaultValue(false)
-        .setTooltip(Component.literal("Holding left click with a pickaxe keeps it held after you let go, basically like windows click lock."))
-        .setSaveConsumer { newValue -> ModConfig.settings.clickLock = newValue }.build()
-    )
-
-    // In tenths of a second
-    general.addEntry(
-      entryBuilder.startIntSlider(
-        Component.literal("Click Lock Hold Time"),
-        (ModConfig.settings.clickLockHoldMillis / 100).coerceIn(3, 30),
-        3,
-        30
-      ).setDefaultValue(10)
-        .setTextGetter { value -> Component.literal("${value / 10.0}s") }
-        .setTooltip(Component.literal("How long you have to hold left click to lock or unlock it."))
-        .setSaveConsumer { newValue -> ModConfig.settings.clickLockHoldMillis = newValue * 100 }.build()
-    )
-
-    general.addEntry(
       entryBuilder.startBooleanToggle(Component.literal("Party Nametags"), ModConfig.settings.partyNametags)
         .setDefaultValue(true).setTooltip(Component.literal("Shows party nametags as light green instead of purple."))
         .setSaveConsumer { newValue -> ModConfig.settings.partyNametags = newValue }.build()
@@ -160,13 +138,6 @@ object ModConfigScreen {
         Component.literal("Filter NPCs from Minimap"), ModConfig.settings.filterNPCsFromMinimap
       ).setDefaultValue(true).setTooltip(Component.literal("Filters DR NPCs from Xaero's radar."))
         .setSaveConsumer { newValue -> ModConfig.settings.filterNPCsFromMinimap = newValue }.build()
-    )
-
-    general.addEntry(
-      entryBuilder.startBooleanToggle(
-        Component.literal("Fix Name Colors for Minimap"), ModConfig.settings.fixNamesForMinimap
-      ).setDefaultValue(true).setTooltip(Component.literal("Shows DR's player nametags on Xaero's radar."))
-        .setSaveConsumer { newValue -> ModConfig.settings.fixNamesForMinimap = newValue }.build()
     )
 
     general.addEntry(

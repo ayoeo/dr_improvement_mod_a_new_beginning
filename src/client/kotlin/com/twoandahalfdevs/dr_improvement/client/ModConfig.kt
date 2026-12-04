@@ -7,8 +7,6 @@ import java.io.FileWriter
 
 data class ConfigData(
   var reduceInputLag: Boolean = true,
-  var clickLock: Boolean = false,
-  var clickLockHoldMillis: Int = 1000,
   var partyNametags: Boolean = true,
   var hideOwnNametag: Boolean = false,
   var showLatencyFlash: Boolean = false,
@@ -23,7 +21,6 @@ data class ConfigData(
   var showCombatInfo: Boolean = true,
   var showRogueInfo: Boolean = true,
   var filterNPCsFromMinimap: Boolean = true,
-  var fixNamesForMinimap: Boolean = true,
   var minimapNameScale: Int = 0,
 
   var shadowmeldPoints: Int = 0,

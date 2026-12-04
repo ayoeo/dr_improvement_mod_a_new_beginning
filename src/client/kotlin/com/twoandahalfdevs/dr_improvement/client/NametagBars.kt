@@ -9,6 +9,7 @@ import com.mojang.renderpearl.api.pipeline.DepthStencilState
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
 import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import com.twoandahalfdevs.dr_improvement.client.Capsules.Span
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents
 import net.minecraft.client.gui.Font
 import net.minecraft.client.renderer.BindGroupLayouts
 import net.minecraft.client.renderer.RenderPipelines
@@ -17,6 +18,7 @@ import net.minecraft.client.renderer.entity.state.TextDisplayEntityRenderState
 import net.minecraft.client.renderer.oit.OitPipelineSet
 import net.minecraft.client.renderer.rendertype.RenderSetup
 import net.minecraft.client.renderer.rendertype.RenderType
+import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.core.Holder
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.Style
@@ -153,8 +155,13 @@ object NametagBars {
       .createRenderSetup(),
   )
 
-  // Registers the pipelines while the client starts, so they're compiled with the game's own
-  fun init() {}
+  // Registers the pipelines while the client starts, so they're compiled with the game's own. The textures need the GPU,
+  // so they're made once the client has started.
+  fun init() {
+    ClientLifecycleEvents.CLIENT_STARTED.register {
+      Capsules.createTextures(Look.entries.map { it.height } + METER_HEIGHT)
+    }
+  }
 
   class Bar(
     val hp: Int?,
@@ -339,8 +346,6 @@ object NametagBars {
   ) {
     // Text displays only draw see-through or with a depth bias
     val seeThrough = displayMode == Font.DisplayMode.SEE_THROUGH
-    val renderType = if (seeThrough) HIDDEN else POLYGON_OFFSET
-    val z = if (seeThrough) HIDDEN_Z else BAR_Z
 
     val stops = bar.stops
     val fill = listOf(
@@ -350,17 +355,56 @@ object NametagBars {
       Span(stops.overhealth, 1f, EMPTY_COLOUR),
     )
     val meter = Capsules.meter(bar.buildup)
+    val top = lineTop + look.top
+    val meterY = top + look.height + METER_GAP
+    val inset = look.meterInset
 
+    if (ShaderPacks.inUse()) {
+      submitTextured(x, top, x + WIDTH, look.height, fill, alpha, seeThrough, poseStack, collector, lightCoords)
+      if (meter.isNotEmpty()) {
+        submitTextured(x + inset, meterY, x + WIDTH - inset, METER_HEIGHT, meter, alpha, seeThrough, poseStack, collector, lightCoords)
+      }
+      return
+    }
+
+    val renderType = if (seeThrough) HIDDEN else POLYGON_OFFSET
+    val z = if (seeThrough) HIDDEN_Z else BAR_Z
     collector.submitCustomGeometry(poseStack, renderType) { pose, buffer ->
       val vertex = Capsules.Vertex { vertexX, vertexY, across, down, colour ->
         buffer.addVertex(pose, vertexX, vertexY, z).setUv(across, down).setColor(colour).setLight(lightCoords)
       }
-      val top = lineTop + look.top
       Capsules.capsule(x, top, x + WIDTH, top + look.height, fill, alpha, vertex)
       if (meter.isNotEmpty()) {
-        val meterY = top + look.height + METER_GAP
-        val inset = look.meterInset
         Capsules.capsule(x + inset, meterY, x + WIDTH - inset, meterY + METER_HEIGHT, meter, alpha, vertex)
+      }
+    }
+  }
+
+  // A capsule drawn from a texture of its shape with vanilla's text pipelines, which a shader pack swaps for its own
+  // text program, so the pack lights it like the text around it. The see-through copy's has no depth test, so both
+  // copies draw it everywhere, as with the name itself. It still goes under the see-through copy's number, as
+  // see-through text is drawn after everything else.
+  // The height is one of the textures' exactly, rather than worked out from where the capsule is
+  private fun submitTextured(
+    x0: Float,
+    top: Float,
+    x1: Float,
+    height: Float,
+    spans: List<Span>,
+    alpha: Int,
+    seeThrough: Boolean,
+    poseStack: PoseStack,
+    collector: SubmitNodeCollector,
+    lightCoords: Int,
+  ) {
+    val texture = Capsules.texture(height)
+    val renderType = if (seeThrough) RenderTypes.textSeeThrough(texture) else RenderTypes.textPolygonOffset(texture)
+    collector.submitCustomGeometry(poseStack, renderType) { pose, buffer ->
+      Capsules.capsule(x0, top, x1, top + height, spans, alpha) { x, y, across, down, colour ->
+        buffer.addVertex(pose, x, y, BAR_Z)
+          .setUv(Capsules.textureU(across, height), Capsules.textureV(down, height))
+          .setColor(colour)
+          .setLight(lightCoords)
       }
     }
   }

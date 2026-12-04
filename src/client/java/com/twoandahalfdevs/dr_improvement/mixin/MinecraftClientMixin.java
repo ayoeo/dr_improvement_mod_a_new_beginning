@@ -2,7 +2,6 @@ package com.twoandahalfdevs.dr_improvement.mixin;
 
 import com.mojang.blaze3d.platform.SDLEventHandler;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.twoandahalfdevs.dr_improvement.client.ClickLock;
 import com.twoandahalfdevs.dr_improvement.client.ModConfig;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Final;
@@ -17,11 +16,6 @@ public class MinecraftClientMixin {
   @Shadow
   @Final
   private SDLEventHandler sdlEventHandler;
-
-  @Inject(method = "handleKeybinds", at = @At("TAIL"))
-  private void handleKeybindsTail(CallbackInfo ci) {
-    ClickLock.INSTANCE.afterHandleKeybinds();
-  }
 
   // Poll before renderFrame, not inside it: GameRenderer.extract snapshots whether to draw the level,
   // so a disconnect clicked mid-frame would draw a level whose renderer was already freed (Sodium NPE)

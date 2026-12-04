@@ -23,7 +23,6 @@
     "MinecraftClientMixin",
     "MouseMixin",
     "PlayerEntityMixin",
-    "PlayerInventoryMixin",
     "PlayerTabOverlayMixin",
     "TextDisplayEntityRenderStateMixin",
     "TextDisplayMixin",

@@ -25,12 +25,6 @@ object PlayerNametags {
     Style.EMPTY,
   ).orElse(null)
 
-  @JvmStatic
-  fun isFriendly(text: Component): Boolean {
-    val color = levelColor(text)?.value ?: return false
-    return color == TextColor.DARK_GREEN.value || color == TextColor.LIGHT_PURPLE.value || color == PARTY_COLOR.value
-  }
-
   // The party member's nametag with its purple parts in light green, or null if it isn't a party member's
   @JvmStatic
   fun recolorParty(text: Component): Component? {
